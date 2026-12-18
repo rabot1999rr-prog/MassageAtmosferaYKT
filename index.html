@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Атмосфера · Массаж и SPA в Якутске</title>
+    <meta
+      name="description"
+      content="Выберите массаж или SPA-ритуал в Якутске, рассчитайте стоимость сеанса и отправьте заявку в WhatsApp. Подарочные сертификаты от 3 000 ₽."
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      if (window.tailwind)
+        tailwind.config = { corePlugins: { preflight: false } };
+    </script>
+    <script
+      defer
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+    ></script>
+    <style>
+      :root {
+        --cream: #faf7f2;
+        --sand: #f2ece1;
+        --ink: #231f1e;
+        --gold: #b88655;
+        --line: #dbcebe;
+        --bronze: #966439;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 85px;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font:
+          15px/1.55 "Plus Jakarta Sans",
+          Arial,
+          sans-serif;
+      }
+      a,
+      button {
+        cursor: pointer;
+        color: inherit;
+        text-decoration: none;
+        transition: 0.25s;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        border: 0;
+        background: transparent;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        stroke-width: 1.55;
+      }
+      .wrap {
+        width: min(88%, 1320px);
+        margin: auto;
+      }
+      .row,
+      .brand,
+      nav,
+      .btn,
+      .actions,
+      .choices,
+      .label,
+      .controls,
+      .round {
+        display: flex;
+        align-items: center;
+      }
+      .row {
+        justify-content: space-between;
+        gap: 14px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--cream);
+        border-bottom: 1px solid #97613218;
+      }
+      header .wrap {
+        height: 84px;
+      }
+      .brand,
+      h1,
+      h2,
+      h3,
+      blockquote,
+      .amount {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+      }
+      .brand {
+        gap: 11px;
+        letter-spacing: 2px;
+        font-size: 22px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .brand span {
+        color: var(--bronze);
+        font-size: 16px;
+      }
+      .mark {
+        width: 47px;
+        height: 49px;
+        color: var(--gold);
+      }
+      nav {
+        gap: clamp(17px, 2.3vw, 42px);
+        font-size: 14px;
+      }
+      nav a:hover {
+        color: var(--bronze);
+      }
+      .btn,
+      .round,
+      .choices button {
+        justify-content: center;
+        border-radius: 50px;
+        gap: 12px;
+        min-height: 54px;
+        padding: 0 26px;
+        font-size: 15px;
+        font-weight: 500;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: white;
+      }
+      .btn:hover,
+      .choices button:hover,
+      .round:hover {
+        background: var(--bronze);
+        border-color: var(--bronze);
+        color: white;
+      }
+      header .btn {
+        min-height: 45px;
+        font-size: 14px;
+      }
+      .bordered,
+      .round,
+      .choices button {
+        background: transparent;
+        color: var(--ink);
+      }
+      .bordered svg {
+        color: var(--bronze);
+      }
+      .bordered:hover svg {
+        color: white;
+      }
+      #menu {
+        display: none;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #f7f1e7;
+      }
+      .hero img,
+      .hero:after {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 83%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 58%;
+        z-index: -2;
+        filter: saturate(0.78);
+      }
+      .hero:after {
+        content: "";
+        width: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          90deg,
+          #f7f1e7 17%,
+          #f7f1e7fa 27%,
+          #f7f1e7da 39%,
+          #f7f1e76b 53%,
+          transparent 69%
+        );
+        filter: none;
+      }
+      .hero .wrap {
+        padding: clamp(68px, 6vw, 102px) 0 40px;
+      }
+      .label {
+        gap: 14px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--bronze);
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .label:before,
+      .center .label:after {
+        content: "";
+        height: 1px;
+        width: 42px;
+        background: var(--gold);
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      blockquote {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(56px, 5.35vw, 92px);
+        line-height: 0.99;
+        letter-spacing: -0.035em;
+        margin: 25px 0;
+      }
+      em {
+        color: #a47243;
+      }
+      .lead {
+        color: #524942;
+        font-size: clamp(16px, 1.26vw, 20px);
+        max-width: 27em;
+        text-wrap: balance;
+      }
+      .actions,
+      .choices {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .actions {
+        margin-top: 32px;
+      }
+      .controls {
+        margin-top: clamp(48px, 5vw, 86px);
+        gap: 12px;
+        font-size: 13px;
+      }
+      .round {
+        width: 42px;
+        min-height: 42px;
+        padding: 0;
+        border-color: #beaa93;
+      }
+      .track {
+        width: 86px;
+        height: 1px;
+        background: var(--line);
+      }
+      .track div {
+        height: 2px;
+        background: var(--gold);
+        width: 33.333%;
+        transition: 0.4s;
+      }
+      section:not(.hero),
+      footer {
+        padding: 82px 0;
+      }
+      .center {
+        text-align: center;
+      }
+      .center .label,
+      .center .choices {
+        justify-content: center;
+      }
+      h2 {
+        font-size: clamp(42px, 4.2vw, 68px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin: 14px 0 32px;
+      }
+      h3,
+      blockquote {
+        font-size: 31px;
+        line-height: 1.1;
+      }
+      .choices {
+        gap: 9px;
+      }
+      .choices button {
+        min-height: 43px;
+        border-color: var(--line);
+        padding: 0 22px;
+        font-size: 14px;
+      }
+      .choices button[aria-pressed="true"] {
+        background: var(--gold);
+        color: white;
+        border-color: var(--gold);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 36px;
+      }
+      article,
+      form,
+      .panel,
+      dialog {
+        border-radius: 22px;
+        background: white;
+        overflow: hidden;
+      }
+      article {
+        display: flex;
+        flex-direction: column;
+      }
+      article img {
+        width: 100%;
+        aspect-ratio: 1.62;
+        object-fit: cover;
+        filter: saturate(0.74);
+      }
+      article > div {
+        padding: 26px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      article .row {
+        margin-top: auto;
+        padding-top: 24px;
+      }
+      small,
+      .note {
+        font-size: 14px;
+        color: #685b50;
+      }
+      article small {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 12px;
+      }
+      article strong {
+        font-size: 21px;
+        font-weight: 500;
+      }
+      .sand {
+        background: var(--sand);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 30px;
+        align-items: start;
+      }
+      form,
+      .panel,
+      dialog {
+        padding: clamp(22px, 3vw, 46px);
+      }
+      form,
+      .pair,
+      .panel {
+        display: grid;
+        gap: 22px;
+      }
+      .pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      input,
+      select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        background: var(--cream);
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font-size: 16px;
+        margin-top: 7px;
+        color: var(--ink);
+      }
+      label {
+        min-width: 0;
+      }
+      form .choices {
+        margin-top: 9px;
+      }
+      form .choices button {
+        padding: 0 15px;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+        text-decoration: line-through;
+      }
+      .panel {
+        background: var(--cream);
+      }
+      #summary,
+      #ticketText {
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+        line-height: 1.9;
+      }
+      .total {
+        border-top: 1px dashed var(--gold);
+        padding-top: 15px;
+      }
+      #gift .split {
+        align-items: center;
+        gap: 6%;
+      }
+      .goldcard {
+        background:
+          radial-gradient(ellipse at 85% 0, #ffefc8, transparent 47%),
+          linear-gradient(125deg, #ac7743, #e7c48a 43%, #bb854b);
+        aspect-ratio: 1.73;
+        border-radius: 22px;
+        box-shadow: 0 24px 42px #86512329;
+        position: relative;
+        overflow: hidden;
+        padding: 7%;
+        color: #492c15;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .goldcard:before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 1px solid #fff6da99;
+        border-radius: 15px;
+      }
+      .goldcard .mark {
+        position: absolute;
+        right: -8%;
+        top: 7%;
+        width: 70%;
+        height: 100%;
+        color: #fff6d96b;
+      }
+      .amount {
+        font-size: clamp(41px, 5vw, 78px);
+        line-height: 1;
+      }
+      blockquote {
+        background: var(--cream);
+        padding: 34px;
+        border-radius: 20px;
+        font-size: 27px;
+      }
+      blockquote:before {
+        display: block;
+        content: "★★★★★";
+        color: var(--gold);
+        font: 16px Arial;
+        letter-spacing: 5px;
+        margin-bottom: 20px;
+      }
+      .float {
+        position: fixed;
+        bottom: 24px;
+        right: 26px;
+        background: #34865c;
+        color: white;
+        border: 3px solid white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 5px 19px #42221126;
+        z-index: 4;
+      }
+      .float svg {
+        width: 32px;
+        height: 32px;
+      }
+      .float:hover {
+        transform: translateY(-4px);
+      }
+      dialog {
+        max-width: min(92%, 500px);
+        margin: auto;
+        border: 0;
+        max-height: 92dvh;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #231f1e75;
+      }
+      dialog p {
+        margin: 17px 0;
+      }
+      .show {
+        animation: enter 0.7s ease both;
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 1100px) {
+        #menu {
+          display: grid;
+          place-items: center;
+          width: 35px;
+          height: 44px;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          inset: 100% 0 auto;
+          background: var(--cream);
+          padding: 22px 6%;
+          box-shadow: 0 15px 18px #33221114;
+        }
+        nav.open {
+          display: grid;
+        }
+        header .btn {
+          margin-left: auto;
+        }
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .wrap {
+          width: 91%;
+        }
+        .hero:after {
+          background: linear-gradient(
+            90deg,
+            #f7f1e7 17%,
+            #f7f1e7ee 36%,
+            transparent 80%
+          );
+        }
+      }
+      @media (max-width: 800px) {
+        .split,
+        #gift .split {
+          grid-template-columns: 100%;
+          gap: 28px;
+        }
+        header .wrap {
+          height: 67px;
+          gap: 6px;
+        }
+        .brand {
+          font-size: 17px;
+          gap: 6px;
+          letter-spacing: 1px;
+        }
+        .brand span {
+          font-size: 12px;
+        }
+        .mark {
+          width: 34px;
+          height: 39px;
+        }
+        header .btn {
+          font-size: 12px;
+          padding: 0 14px;
+          min-height: 38px;
+        }
+        .hero img {
+          width: 100%;
+          height: clamp(320px, 78vw, 460px);
+          top: auto;
+          object-position: 65% 57%;
+        }
+        .hero:after {
+          background: linear-gradient(
+            0deg,
+            transparent 0,
+            transparent clamp(198px, 50vw, 320px),
+            #f7f1e7 clamp(320px, 78vw, 460px)
+          );
+        }
+        .hero .wrap {
+          padding: 43px 0 clamp(225px, 56vw, 350px);
+          text-align: center;
+        }
+        .label {
+          font-size: 10px;
+          letter-spacing: 2px;
+          gap: 10px;
+        }
+        .hero .label,
+        .actions {
+          justify-content: center;
+        }
+        .hero .label:after {
+          content: "";
+          width: 42px;
+          height: 1px;
+          background: var(--gold);
+        }
+        h1 {
+          font-size: clamp(33px, 9.75vw, 58px);
+          margin: 19px 0;
+        }
+        .lead {
+          font-size: 15px;
+          margin: auto;
+        }
+        .actions {
+          gap: 10px;
+          margin-top: 20px;
+        }
+        .actions .btn {
+          font-size: 13px;
+          min-height: 46px;
+          padding: 0 13px;
+          gap: 6px;
+        }
+        .controls {
+          position: absolute;
+          bottom: 18px;
+          left: 5%;
+        }
+        .controls .round {
+          background: var(--cream);
+          color: var(--ink);
+          border: 0;
+        }
+        .controls span,
+        .track {
+          display: none;
+        }
+        section:not(.hero),
+        footer {
+          padding: 54px 0;
+        }
+        .float {
+          right: 15px;
+          bottom: 15px;
+          width: 52px;
+          height: 52px;
+        }
+        footer .row {
+          flex-direction: column;
+          align-items: start;
+        }
+      }
+      @media (max-width: 620px) {
+        .cards,
+        .pair {
+          grid-template-columns: 100%;
+          gap: 18px;
+        }
+        .actions {
+          flex-direction: column;
+        }
+        .actions .btn {
+          width: 240px;
+          font-size: 14px;
+        }
+        .choices button {
+          padding: 0 14px;
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 39px;
+        }
+      }
+      @media (max-width: 370px) {
+        header .brand span {
+          display: none;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .btn {
+          padding: 0 14px;
+          font-size: 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      @media print {
+        body > *:not(dialog),
+        dialog a,
+        dialog button {
+          display: none !important;
+        }
+        dialog {
+          position: static;
+          max-height: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <symbol
+        id="lotus"
+        viewBox="0 0 60 56"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M30 48Q11 30 30 7Q49 30 30 48ZM30 48Q8 43 9 17Q30 24 30 48ZM30 48Q52 43 51 17Q30 24 30 48ZM30 48Q10 54 1 30Q20 31 30 48ZM30 48Q50 54 59 30Q40 31 30 48Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="#top"
+          ><svg class="mark"><use href="#lotus" /></svg>АТМОСФЕРА
+          <span>· SPA</span></a
+        >
+        <nav id="navigation">
+          <a href="#programs">Программы</a><a href="#booking">Запись и расчёт</a
+          ><a href="#gift">Сертификаты</a><a href="#reviews">Отзывы</a
+          ><a href="#contacts">Контакты</a>
+        </nav>
+        <a href="#booking" class="btn">Записаться</a>
+        <button
+          id="menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Меню"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <img
+          id="cover"
+          fetchpriority="high"
+          alt="Массаж плеч в тёплом свете"
+          src="https://images.pexels.com/photos/3757952/pexels-photo-3757952.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        />
+        <div class="wrap show">
+          <div class="label">Студия массажа и SPA · Якутск</div>
+          <h1>
+            Искусство глубокого<br />
+            расслабления<br />
+            <em>и восстановления</em>
+          </h1>
+          <p class="lead">
+            Авторские техники массажа и SPA-ритуалы в уютной атмосфере Якутска
+          </p>
+          <div class="actions">
+            <a class="btn" href="#programs"
+              >Выбрать программу <i data-lucide="arrow-down-right"></i></a
+            ><a class="btn bordered" href="#gift"
+              ><i data-lucide="gift"></i>Подарить сертификат</a
+            >
+          </div>
+          <div class="controls">
+            <button class="round" id="prev" aria-label="Предыдущее фото">
+              <i data-lucide="arrow-left"></i></button
+            ><button class="round" id="next" aria-label="Следующее фото">
+              <i data-lucide="arrow-right"></i>
+            </button>
+            <span class="ml-3" id="number" aria-live="polite">01</span>
+            <div class="track"><div id="progress"></div></div>
+            <span class="opacity-60">03</span>
+          </div>
+        </div>
+      </section>
+      <section id="programs" class="wrap">
+        <div class="center">
+          <div class="label">Меню студии</div>
+          <h2>Программы массажа и SPA</h2>
+          <div id="filters" class="choices"></div>
+        </div>
+        <div class="cards" id="catalog"></div>
+      </section>
+      <section id="booking" class="sand">
+        <div class="wrap">
+          <div class="label">Время для себя</div>
+          <h2>Запись и расчёт</h2>
+          <div class="split">
+            <form id="request">
+              <label>Программа<select id="program"></select></label>
+              <div>
+                Длительность
+                <div id="duration" class="choices"></div>
+              </div>
+              <div class="pair">
+                <label
+                  >Мастер<select id="master">
+                    <option>Любой мастер</option>
+                    <option>Мастер-женщина</option>
+                    <option>Мастер-мужчина</option>
+                  </select></label
+                >
+                <label>Дата<input type="date" required id="date" /></label>
+              </div>
+              <div>
+                Желаемое время в Якутске
+                <div id="times" class="choices"></div>
+              </div>
+              <div class="pair">
+                <label
+                  >Ваше имя<input
+                    id="visitor"
+                    required
+                    autocomplete="name"
+                    maxlength="70"
+                    placeholder="Имя"
+                    pattern=".*\S.*" /></label
+                ><label
+                  >Телефон<input
+                    id="phone"
+                    required
+                    autocomplete="tel"
+                    type="tel"
+                    placeholder="+7 (___) ___-__-__"
+                    maxlength="23"
+                    pattern="[+0-9 \(\)\-]+"
+                /></label>
+              </div>
+            </form>
+            <aside class="panel">
+              <h3>Ваш сеанс</h3>
+              <p id="summary" aria-live="polite"></p>
+              <div class="row total">
+                <span>Стоимость</span>
+                <h3 id="price"></h3>
+              </div>
+              <p class="note">
+                Расчёт пропорционален длительности. Мастера, время и итоговую
+                стоимость подтвердит администратор в WhatsApp.
+              </p>
+              <button class="btn" form="request">
+                Получить талон <i data-lucide="arrow-right"></i>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="gift" class="wrap">
+        <div class="split">
+          <div>
+            <div class="label">Для близких</div>
+            <h2>Подарочные сертификаты</h2>
+            <div class="choices" id="values"></div>
+            <div class="actions">
+              <a class="btn" id="order" target="_blank" rel="noopener"
+                >Оформить в WhatsApp <i data-lucide="arrow-up-right"></i
+              ></a>
+            </div>
+          </div>
+          <div class="goldcard">
+            <svg class="mark"><use href="#lotus" /></svg>
+            <div class="brand">АТМОСФЕРА · SPA</div>
+            <div>
+              Подарочный сертификат
+              <div class="amount" id="amount" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="reviews" class="sand">
+        <div class="wrap center">
+          <div class="label">Впечатления</div>
+          <h2>Отзывы гостей</h2>
+          <p class="note">Примеры отзывов</p>
+          <div class="cards text-left">
+            <blockquote>
+              «Перед сеансом спросили, где больше всего чувствуется напряжение.
+              Шее и плечам уделили особенно много времени».
+            </blockquote>
+            <blockquote>
+              «На стоун-терапии больше всего запомнилось, как медленно
+              расходится тепло от камней. К концу сеанса я почти уснула».
+            </blockquote>
+            <blockquote>
+              «Пришли вдвоём по сертификату. Два часа без телефонов и спешки —
+              именно такого вечера нам давно не хватало».
+            </blockquote>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contacts" class="wrap">
+      <div class="label">Контакты</div>
+      <h2>Атмосфера · SPA</h2>
+      <div class="row">
+        <div>Якутск<br /><small>Адрес уточняйте при записи</small></div>
+        <div>10:00 — 22:00<br /><small>Местное время</small></div>
+        <a class="btn bordered chat" target="_blank" rel="noopener"
+          >Написать в WhatsApp <i data-lucide="arrow-up-right"></i></a
+        ><a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
+    <a
+      class="float chat"
+      aria-label="Написать в WhatsApp"
+      target="_blank"
+      rel="noopener"
+      ><svg viewBox="0 0 32 32" fill="white">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          d="M5 23A13 13 0 1 1 10 28L3 30Z"
+        />
+        <path
+          d="M11 9c-1 0-3 2-2 5 1 4 6 9 11 10 3 .4 5-3 4-4l-4-2c-1-.5-2 2-3 1-2-1-4-3-4-4-.3-1 2-2 1-3l-1-3Z"
+        /></svg
+    ></a>
+    <dialog id="ticket" aria-labelledby="title">
+      <div class="row">
+        <h3 id="title">Талон заявки</h3>
+        <button class="round" id="close" aria-label="Закрыть">×</button>
+      </div>
+      <p id="ticketText"></p>
+      <p class="note">
+        Отправьте заявку в WhatsApp и дождитесь подтверждения студии.
+      </p>
+      <a class="btn" target="_blank" rel="noopener" id="send"
+        >Отправить в WhatsApp</a
+      >
+      <button class="mt-4" id="print">Распечатать или сохранить PDF</button>
+    </dialog>
+    <script>
+      const studioPhone = "";
+      const get = (id) => document.getElementById(id);
+      const money = (value) =>
+        new Intl.NumberFormat("ru-RU", { minimumIntegerDigits: 1 })
+          .format(value)
+          .replace(/^(\d)(\d{3})$/, "$1 $2") + " ₽";
+      const whatsapp = (message) =>
+        "https://wa.me/" + studioPhone + "?text=" + encodeURIComponent(message);
+      const photo = (id, width = 600) =>
+        "https://images.pexels.com/photos/" +
+        id +
+        "/pexels-photo-" +
+        id +
+        ".jpeg?auto=compress&cs=tinysrgb&w=" +
+        width;
+      const programs = [
+        {
+          title: "Классический массаж",
+          minutes: 60,
+          price: 2500,
+          category: 1,
+          image: 6560289,
+        },
+        {
+          title: "Глубокий релакс с аромамаслами",
+          minutes: 90,
+          price: 3800,
+          category: 2,
+          image: 3757942,
+        },
+        {
+          title: "Спортивный массаж",
+          minutes: 60,
+          price: 2900,
+          category: 1,
+          image: 3865796,
+        },
+        {
+          title: "Стоун-терапия",
+          minutes: 90,
+          price: 4200,
+          category: 2,
+          image: 6560301,
+        },
+        {
+          title: "Лимфодренажный массаж",
+          minutes: 60,
+          price: 3000,
+          category: 3,
+          image: 6628701,
+        },
+        {
+          title: "Парный SPA-ритуал для двоих",
+          minutes: 120,
+          price: 7500,
+          category: 2,
+          image: 3865676,
+        },
+      ];
+      const slides = [
+        [3757952, "Массаж плеч в тёплом свете"],
+        [3757942, "Ароматический ритуал"],
+        [6560289, "Массаж спины"],
+      ];
+      let slide = 0;
+      function changeSlide(step) {
+        slide = (slide + step + slides.length) % slides.length;
+        get("cover").src = photo(slides[slide][0], 1920);
+        get("cover").alt = slides[slide][1];
+        get("number").textContent = "0" + (slide + 1);
+        get("progress").style.width = ((slide + 1) * 100) / slides.length + "%";
+      }
+      get("prev").onclick = () => changeSlide(-1);
+      get("next").onclick = () => changeSlide(1);
+      document.addEventListener("click", (event) => {
+        const open =
+          get("menu").contains(event.target) &&
+          !get("navigation").classList.contains("open");
+        get("navigation").classList.toggle("open", open);
+        get("menu").setAttribute("aria-expanded", open);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") get("navigation").click();
+      });
+      function choices(id, items, selected, callback, format = String) {
+        const group = get(id);
+        group.replaceChildren();
+        items.forEach((item, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = format(item);
+          button.setAttribute("aria-pressed", item === selected);
+          button.onclick = () => {
+            for (const sibling of group.children)
+              sibling.setAttribute("aria-pressed", sibling === button);
+            callback(item, index);
+          };
+          group.append(button);
+        });
+      }
+      const categories = [
+        "Все",
+        "Спина и шея",
+        "Релакс и SPA",
+        "Коррекция фигуры",
+      ];
+      function renderCatalog(category) {
+        get("catalog").replaceChildren();
+        programs.forEach((program, index) => {
+          if (category && program.category !== category) return;
+          const card = document.createElement("article");
+          card.innerHTML = `<img loading="lazy" src="${photo(program.image)}" alt=""><div><small><i data-lucide="clock"></i>${program.minutes} мин</small><h3>${program.title}</h3><div class="row"><strong>${money(program.price)}</strong><a href="#booking" class="round" aria-label="Выбрать — ${program.title}"><i data-lucide="arrow-up-right"></i></a></div></div>`;
+          card.querySelector("a").onclick = () => {
+            get("program").value = index;
+            selectProgram();
+          };
+          get("catalog").append(card);
+        });
+        window.lucide?.createIcons();
+      }
+      choices("filters", categories, categories[0], (_, index) =>
+        renderCatalog(index),
+      );
+      renderCatalog(0);
+      document.addEventListener("DOMContentLoaded", () =>
+        window.lucide?.createIcons(),
+      );
+      const hours = ["10:00", "12:00", "14:00", "16:00", "18:00", "20:00"];
+      let time = "",
+        minutes = 60;
+      const date = get("date");
+      function localNow() {
+        return new Date(Date.now() + 9 * 3600000).toISOString();
+      }
+      function updateTimes() {
+        const now = localNow();
+        date.min = now.slice(0, 10);
+        const available = hours.filter(
+          (hour) => date.value + "T" + hour > now.slice(0, 16),
+        );
+        if (!available.includes(time)) time = available[0] || "";
+        choices("times", hours, time, (value) => {
+          time = value;
+          calculate();
+        });
+        hours.forEach(
+          (hour, index) =>
+            (get("times").children[index].disabled = !available.includes(hour)),
+        );
+        date.setCustomValidity(time ? "" : "Выберите следующую дату");
+        calculate();
+      }
+      function calculate() {
+        const program = programs[get("program").value];
+        get("price").textContent = money(
+          Math.round((program.price * minutes) / program.minutes),
+        );
+        get("summary").textContent = [
+          program.title,
+          minutes + " мин · " + get("master").value,
+          time
+            ? date.value.split("-").reverse().join(".") +
+              " в " +
+              time +
+              " (Якутск)"
+            : "Выберите другую дату",
+        ].join("\n");
+      }
+      function selectProgram() {
+        minutes = programs[get("program").value].minutes;
+        choices(
+          "duration",
+          [60, 90, 120],
+          minutes,
+          (value) => {
+            minutes = value;
+            calculate();
+          },
+          (value) => value + " мин",
+        );
+        calculate();
+      }
+      programs.forEach((item, index) =>
+        get("program").add(new Option(item.title, index)),
+      );
+      get("program").onchange = selectProgram;
+      get("master").onchange = calculate;
+      date.onchange = updateTimes;
+      date.value = new Date(Date.now() + 33 * 3600000)
+        .toISOString()
+        .slice(0, 10);
+      selectProgram();
+      updateTimes();
+      const phone = get("phone");
+      phone.oninput = () => phone.setCustomValidity("");
+      get("request").onsubmit = (event) => {
+        event.preventDefault();
+        const selected = time;
+        updateTimes();
+        if (!time || time !== selected) {
+          alert("Выберите актуальное время сеанса");
+          return;
+        }
+        if (!/^\d{10,15}$/.test(phone.value.replace(/\D/g, ""))) {
+          phone.setCustomValidity("Укажите телефон из 10–15 цифр");
+          phone.reportValidity();
+          return;
+        }
+        const text = [
+          "Атмосфера · SPA, Якутск",
+          get("summary").textContent,
+          get("price").textContent,
+          get("visitor").value.trim(),
+          phone.value,
+        ].join("\n");
+        get("ticketText").textContent = text;
+        get("send").href = whatsapp("Здравствуйте! Хочу записаться.\n" + text);
+        get("ticket").showModal();
+      };
+      get("close").onclick = () => get("ticket").close();
+      get("print").onclick = () => window.print();
+      function setGift(value) {
+        get("amount").textContent = money(value);
+        get("order").href = whatsapp(
+          "Здравствуйте! Хочу оформить подарочный сертификат «Атмосфера» на " +
+            money(value) +
+            ".",
+        );
+      }
+      choices("values", [3000, 5000, 10000], 5000, setGift, money);
+      setGift(5000);
+      document
+        .querySelectorAll(".chat")
+        .forEach(
+          (link) =>
+            (link.href = whatsapp(
+              "Здравствуйте! Хочу узнать о программах студии «Атмосфера» в Якутске.",
+            )),
+        );
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+      });
+      document
+        .querySelectorAll("section:not(.hero),footer")
+        .forEach((section) => observer.observe(section));
+    </script>
+  </body>
+</html>
